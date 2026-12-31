@@ -35,6 +35,17 @@
       "icon": "icons/com.yan.doubletaplock.png",
       "file": "packages/com.yan.doubletaplock-1.0.0.json",
       "sha256": "cba6343f6100c2987aa361564579c940fb315e89f348d11f565a9c1424e50a40"
+    },
+    {
+      "id": "com.yan.hidenewappdots",
+      "name": "HideNewAppDots",
+      "version": "1.0.0",
+      "author": "Yan",
+      "description": "隐藏新 App 圆点：移除 iOS 在新安装和最近更新的 App 名称旁显示的蓝点，并在下次注销之前阻止新的蓝点出现。适配 iOS 27.0.1。",
+      "section": "Home Screen",
+      "icon": "icons/com.yan.hidenewappdots.png",
+      "file": "packages/com.yan.hidenewappdots-1.0.0.json",
+      "sha256": "80e507a2580ff338a1b81be44bf0cd3a4455e1724554c1ff01aad5320c3ef5a6"
     }
   ]
 }
