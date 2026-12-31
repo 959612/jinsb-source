@@ -4,17 +4,6 @@
   "icon": "icons/source.png",
   "packages": [
     {
-      "id": "com.yan.globalrefresh",
-      "name": "GlobalRefresh",
-      "version": "1.1.0",
-      "author": "Yan",
-      "description": "参照 Hello 120Hz（cn.zqbb.fix120hz）与 GlobalRefresh-PiP：强制 SpringBoard 的 CADisplayLink 刷新率范围为最高 120Hz，尝试解锁 80Hz 限制。无设置，启用就生效。效果取决于设备与前台 App，60Hz 屏幕无效。",
-      "section": "Display",
-      "icon": "icons/com.yan.globalrefresh.png",
-      "file": "packages/com.yan.globalrefresh-1.1.0.json",
-      "sha256": "f1c8e8bc1503d01a5b0ba03f74d0586fa362ad3aac5fcc96450ec011c69cd286"
-    },
-    {
       "id": "com.yan.hidedock",
       "name": "HideDock",
       "version": "1.0.9",
