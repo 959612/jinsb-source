@@ -105,8 +105,28 @@ function applyPlatter(platter) {
   }
 }
 
+let logged = false;
 function apply() {
   setGlassBlocked(hiding());
+  if (!logged) {
+    logged = true;
+    log("HideDock: docks=" + views("SBDockView").length +
+        " platters=" + views("SBFloatingDockPlatterView").length +
+        " floating=" + views("SBFloatingDockView").length +
+        " hiding=" + hiding());
+    for (const dock of views("SBDockView")) {
+      try {
+        log("HideDock: dock bg=" + (dock.backgroundView() && dock.backgroundView().class()) +
+            " icons=" + (dock.dockListView() && dock.dockListView().class()));
+      } catch (e) { log("HideDock: dock probe failed"); }
+    }
+    for (const platter of views("SBFloatingDockPlatterView")) {
+      try {
+        log("HideDock: platter hasGlass=" + platter.sbh_hasGlass() +
+            " subs=" + platter.subviews().map(s => String(s.class())).join(","));
+      } catch (e) { log("HideDock: platter probe failed"); }
+    }
+  }
   for (const dock of views("SBDockView")) {
     unhideIcons(dock);
     if (hiding()) hideBackplate(dock); else showBackplate(dock);
