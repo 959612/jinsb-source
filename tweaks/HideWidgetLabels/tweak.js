@@ -18,6 +18,13 @@ function isWidget(iconView) {
 }
 
 function setLabels(iconView, hidden) {
+  // 直接通过 labelView 访问器藏名称
+  for (const sel of ["labelView", "_labelView", "labelAccessoryView"]) {
+    try {
+      const lv = iconView.call(sel);
+      if (lv) { lv.setHidden_(hidden); lv.setAlpha_(hidden ? 0 : 1); }
+    } catch (e) {}
+  }
   for (const sub of iconView.subviews()) {
     const name = String(sub.class());
     if (name.indexOf("Label") >= 0) {
@@ -41,6 +48,12 @@ function apply() {
   if (!logged) {
     logged = true;
     log("HideWidgetLabels: icons=" + total + " widgets=" + widgets + " on=" + on);
+    for (const iconView of views("SBIconView")) {
+      if (!isWidget(iconView)) continue;
+      log("HideWidgetLabels: widget " + iconView.class() +
+          " subs=" + iconView.subviews().map(s => String(s.class())).join(","));
+      break;
+    }
   }
 }
 

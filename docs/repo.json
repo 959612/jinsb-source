@@ -50,13 +50,13 @@
     {
       "id": "com.yan.hidewidgetlabels",
       "name": "HideWidgetLabels",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Yan",
       "description": "去掉小组件底部的名称，App 图标名称不受影响。无设置，启用就生效，关闭即恢复。",
       "section": "Home Screen",
       "icon": "icons/com.yan.hidewidgetlabels.png",
-      "file": "packages/com.yan.hidewidgetlabels-1.0.0.json",
-      "sha256": "493deca6ae902ced784835a50a2ce19432342585fe8562e2e079e7539051faa9"
+      "file": "packages/com.yan.hidewidgetlabels-1.0.1.json",
+      "sha256": "e9f6e0409b1ad3b02e031a31e3f582930a3e6ba3e3bc57f322cee3e0e4ae0e9f"
     }
   ]
 }
