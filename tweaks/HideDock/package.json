@@ -1,10 +1,10 @@
 {
   "id": "com.yan.hidedock",
   "name": "HideDock",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Yan",
   "section": "Dock",
-  "description": "隐藏 Dock 背景（iOS 27.0.1 适配）：去掉 Dock 的玻璃/毛玻璃背景和阴影，只留图标浮在壁纸上。可在设置里调节背景不透明度。",
+  "description": "隐藏 Dock 背景（iOS 27.0.1 适配）：只去掉 Dock 的背景，图标保留。可在设置里调节背景不透明度。",
   "prefs": [
     {
       "key": "opacity",
