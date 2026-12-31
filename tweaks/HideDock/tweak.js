@@ -9,11 +9,8 @@
 
 let on = true;
 
-function opacity() {
-  const v = Number(pref("opacity"));
-  return isNaN(v) ? 0 : Math.max(0, Math.min(100, v)) / 100;
-}
-function hiding() { return on && opacity() === 0; }
+// 无设置：启用就隐藏底板，关闭就恢复
+function hiding() { return on; }
 
 // 阻止 SpringBoard 把玻璃加回来
 const turnGlass1 = always("UIView", "sbh_applyDockGlassWithUserInterfaceStyle:", 0);
@@ -99,7 +96,7 @@ function applyPlatter(platter) {
   } catch (e) {}
   for (const part of platter.subviews()) {
     if (String(part.class()) !== "UIImageView") continue;
-    const hidden = clear && !!pref("shadow");
+    const hidden = clear;
     whenGone(part, "setHidden:", 0);
     if (part.isHidden() !== hidden) part.setHidden_(hidden);
   }
@@ -135,6 +132,5 @@ function apply() {
 }
 
 apply();
-onPrefs(apply);
 onSwitch(state => { on = state; apply(); });
 every(5, apply);

@@ -1,25 +1,8 @@
 {
   "id": "com.yan.hidedock",
   "name": "HideDock",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "author": "Yan",
   "section": "Dock",
-  "description": "隐藏程序坞图标后方的底板，让图标直接显示在墙纸上。图标及其布局保持不变。关闭此插件即可恢复底板，注销同样会恢复。",
-  "prefs": [
-    {
-      "key": "opacity",
-      "title": "背景不透明度 (%)",
-      "kind": "slider",
-      "min": 0,
-      "max": 100,
-      "step": 5,
-      "default": 0
-    },
-    {
-      "key": "shadow",
-      "title": "隐藏阴影",
-      "kind": "switch",
-      "default": true
-    }
-  ]
+  "description": "隐藏程序坞图标后方的底板，让图标直接显示在墙纸上。图标及其布局保持不变。关闭此插件即可恢复底板，注销同样会恢复。"
 }
