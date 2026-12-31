@@ -41,6 +41,8 @@ function hideBackplate(dock) {
   if (!glass || !icons) return;
   // 注意：真机日志显示 backgroundView 本身就是 UIView（玻璃在它里面），不能按类名跳过
   if (glass.isHidden() && sameObject(icons.superview(), dock)) return;  // 备用方案已生效
+  // 已替换成功：图标在 backgroundView 里，且里面没有别的子视图（玻璃已移除）
+  if (sameObject(icons.superview(), glass) && glass.subviews().length === 1) return;
   log("HideDock: glass=" + glass.class() + " icons=" + icons.class() +
       " glassSubs=" + glass.subviews().map(s => String(s.class())).join(","));
   const plain = cls("UIView").new();
