@@ -54,22 +54,24 @@ def main() -> int:
         "description": args.description,
         "section": args.section,
         "prefs": [
-            {"key": "enabled", "type": "switch", "label": "Enabled", "default": True}
+            {"key": "enabled", "title": "Enabled", "kind": "switch", "default": True}
         ],
     }
     (tweak_dir / "package.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (tweak_dir / "tweak.js").write_text(
-        f"""// {meta["name"]} — jinsb 插件
-// 用 jinsb.pref(key) 读取 package.json 里定义的偏好。
-
-jinsb.onLoad(function () {{
-  if (!jinsb.pref("enabled")) {{
-    return;
-  }}
+        f"""// {meta["name"]} - jinsb 插件
+// 全局函数：cls / views / hook / pref / onPrefs / onSwitch / every / after / whenGone / log / device
+// 用 pref("key") 读取 package.json 里定义的偏好；onSwitch 里恢复你改动过的东西。
+let on = true;
+function apply() {{
+  if (!on || !pref("enabled")) return;
   // TODO: 在这里写插件逻辑
-}});
+}}
+apply();
+onPrefs(apply);
+onSwitch(state => {{ on = state; apply(); }});
 """,
         encoding="utf-8",
     )

@@ -1,0 +1,24 @@
+{
+  "id": "com.yan.hello",
+  "name": "Hello",
+  "version": "1.0.1",
+  "author": "Yan",
+  "description": "示例插件：加载时在日志里记一行。发布自己的插件时可以删掉它，或照着它改。",
+  "section": "Examples",
+  "icon": "icons/com.yan.hello.png",
+  "script": "// Hello - jinsb 示例插件\n// tweak.js 里可用的全局函数：cls / views / hook / pref / onPrefs / onSwitch / every / after / whenGone / log / device\nfunction hello() {\n  if (!pref(\"enabled\")) return;\n  log(pref(\"message\") || \"Hello from Yan's source!\");\n}\nhello();\nonPrefs(hello);\nonSwitch(state => { if (state) hello(); });\n",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Enabled",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "message",
+      "title": "Message",
+      "kind": "text",
+      "default": "Hello from Yan's source!"
+    }
+  ]
+}

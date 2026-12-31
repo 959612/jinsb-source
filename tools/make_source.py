@@ -34,7 +34,7 @@ from pathlib import Path
 
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*[A-Za-z0-9]$")
 VERSION_RE = re.compile(r"^\d+(\.\d+)*$")
-PREF_TYPES = {"switch", "text", "slider"}
+PREF_TYPES = {"switch", "text", "slider", "choice", "note"}
 ONLY_VALUES = {"duo", "bar"}
 META_FIELDS = ("id", "name", "version", "author", "description", "section", "only")
 
@@ -62,7 +62,11 @@ def validate_prefs(prefs, where: str):
         if not isinstance(pref, dict):
             raise SourceError(f"{where}: prefs 每一项必须是对象")
         key = pref.get("key")
-        ptype = pref.get("type")
+        ptype = pref.get("kind")
+        if ptype == "note":
+            if "title" not in pref:
+                raise SourceError(f"{where}: note prefs 需要 title")
+            continue
         if not key or not isinstance(key, str):
             raise SourceError(f"{where}: prefs 每一项都要有 key")
         if key in seen:
@@ -70,10 +74,12 @@ def validate_prefs(prefs, where: str):
         seen.add(key)
         if ptype not in PREF_TYPES:
             raise SourceError(
-                f"{where}: prefs[{key}] 的 type 只能是 switch / text / slider，当前是 {ptype!r}"
+                f"{where}: prefs[{key}] 的 kind 只能是 switch / text / slider / choice / note，当前是 {ptype!r}"
             )
-        if "label" not in pref:
-            raise SourceError(f"{where}: prefs[{key}] 缺少 label")
+        if "title" not in pref:
+            raise SourceError(f"{where}: prefs[{key}] 缺少 title")
+        if ptype == "choice" and not pref.get("options"):
+            raise SourceError(f"{where}: choice prefs[{key}] 需要 options")
         if ptype == "slider":
             lo, hi, default = pref.get("min"), pref.get("max"), pref.get("default")
             if not all(isinstance(v, (int, float)) for v in (lo, hi, default)):

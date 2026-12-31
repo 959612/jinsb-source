@@ -52,7 +52,7 @@ python3 tools/new_tweak.py MyTweak --name "My Tweak" --section "Home Screen"
 这会在 `tweaks/MyTweak/` 下生成 `package.json`、`tweak.js` 和一个占位图标。然后：
 
 1. 改 `package.json`：填好 `description`，按需要加 `prefs`。
-2. 在 `tweak.js` 里写逻辑，用 `jinsb.pref("key")` 读取偏好。
+2. 在 `tweak.js` 里写逻辑，用 `pref("key")` 读取偏好（全局函数还有 `views` / `hook` / `onPrefs` / `onSwitch` / `every` / `whenGone` / `log` / `device`）。
 3. 换掉 `icon.png`。
 4. 构建并推送：
 
@@ -74,12 +74,12 @@ python3 tools/new_tweak.py MyTweak --name "My Tweak" --section "Home Screen"
 | `only` | 否 | 限制机型：只能填 `"duo"` 或 `"bar"`，不限制就不要写这一项 |
 | `prefs` | 否 | 偏好设置数组，见下 |
 
-`prefs` 每项包含 `key`、`type`、`label`、`default`，`type` 支持三种：
+`prefs` 每项包含 `key`、`title`、`kind`、`default`，`kind` 支持 switch / slider / text / choice / note：
 
 ```json
-{"key": "enabled", "type": "switch", "label": "Enabled", "default": true}
-{"key": "message", "type": "text", "label": "Message", "default": "Hello!"}
-{"key": "size", "type": "slider", "label": "Size", "min": 10, "max": 30, "default": 16}
+{"key": "enabled", "title": "Enabled", "kind": "switch", "default": true}
+{"key": "message", "title": "Message", "kind": "text", "default": "Hello!"}
+{"key": "size", "title": "Size", "kind": "slider", "min": 10, "max": 30, "step": 1, "default": 16}
 ```
 
 ## 更新已有插件

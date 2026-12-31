@@ -1,9 +1,9 @@
-// Hello — jinsb 示例插件
-// jinsb 全局对象在 SpringBoard 内可用；用 jinsb.pref(key) 读取 package.json 里定义的偏好。
-
-jinsb.onLoad(function () {
-  if (!jinsb.pref("enabled")) {
-    return;
-  }
-  jinsb.toast(jinsb.pref("message") || "Hello from Yan's source!");
-});
+// Hello - jinsb 示例插件
+// tweak.js 里可用的全局函数：cls / views / hook / pref / onPrefs / onSwitch / every / after / whenGone / log / device
+function hello() {
+  if (!pref("enabled")) return;
+  log(pref("message") || "Hello from Yan's source!");
+}
+hello();
+onPrefs(hello);
+onSwitch(state => { if (state) hello(); });
