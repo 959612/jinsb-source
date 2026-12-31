@@ -6,13 +6,13 @@
     {
       "id": "com.yan.hidedock",
       "name": "HideDock",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "author": "Yan",
       "description": "隐藏程序坞图标后方的底板，让图标直接显示在墙纸上。图标及其布局保持不变。关闭此插件即可恢复底板，注销同样会恢复。",
       "section": "Dock",
       "icon": "icons/com.yan.hidedock.png",
-      "file": "packages/com.yan.hidedock-1.0.8.json",
-      "sha256": "2ce03c5fbbf6cabf46666e5982734119a454a8e36f66cfa5f787cd5dd6e58096"
+      "file": "packages/com.yan.hidedock-1.0.9.json",
+      "sha256": "609c29a5c10f180d25612614bd42b7aa4891675df891520a81c18e85b24e71fa"
     },
     {
       "id": "com.yan.hello",
