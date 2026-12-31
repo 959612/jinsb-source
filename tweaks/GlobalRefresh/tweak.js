@@ -1,95 +1,47 @@
-// GlobalRefresh - 实验性全局高刷（参照 Yoroin/GlobalRefresh-PiP）
-// 原理：原项目是一个 App，用 AVPictureInPictureVideoCallViewController
-// 做 0.1pt 隐藏画中画悬浮窗，借画中画保活 + 内容更新把全局刷新率拉到 120Hz。
-// 这里尝试在 SpringBoard 里做同样的事。无设置：启用启动，关闭停止。
-// 注意：画中画通常要求 App 具备相应后台模式，SpringBoard 里能否成功
-// 取决于系统；日志会记录每一步结果。
+// GlobalRefresh - 全局高刷（适配 iOS 27.0.1）
+// 参照 Hello 120Hz (cn.zqbb.fix120hz) 的做法：它注入 SpringBoard /
+// backboardd 等进程，hook CADisplayLink 的 setPreferredFrameRateRange:
+// 把刷新率范围拉到 120，并处理 accessibilityFrameRateLimitEnabled。
+// jinsb 只能注入 SpringBoard，所以这里做 SpringBoard 这一半：
+// 1) hook setPreferredFrameRateRange:，max/preferred 强制 120
+// 2) hook UIScreen maximumFramesPerSecond 返回 120
+// 3) 关闭无障碍帧率限制（若相关类存在）
+// 无设置：启用就生效，关闭后 hook 自动透传恢复。
 
-let pipController = null;
-let contentController = null;
-let sourceView = null;
 let on = true;
+let logged = false;
 
-function step(name, fn) {
-  try {
-    const r = fn();
-    log("GlobalRefresh: " + name + " ok" + (r && r.class ? " -> " + r.class() : ""));
-    return r;
-  } catch (e) {
-    log("GlobalRefresh: " + name + " FAILED " + e);
-    return null;
+hook("CADisplayLink", "setPreferredFrameRateRange:", (self, orig, range) => {
+  if (!on) return orig(range);
+  if (!logged) {
+    logged = true;
+    log("GlobalRefresh: displayLink range=" + JSON.stringify(range) + " -> [10,120,120]");
   }
-}
+  return orig([10, 120, 120]);
+});
 
-function start() {
-  if (pipController) return;
-  const PiPController = cls("AVPictureInPictureController");
-  const VideoCallVC = cls("AVPictureInPictureVideoCallViewController");
-  const ContentSource = cls("AVPictureInPictureControllerContentSource");
-  log("GlobalRefresh: classes pip=" + !!PiPController +
-      " vc=" + !!VideoCallVC + " source=" + !!ContentSource);
-  if (!PiPController || !VideoCallVC) return;
+hook("UIScreen", "maximumFramesPerSecond", (self, orig) => {
+  return on ? 120 : orig();
+});
+
+// 无障碍帧率限制：相关类存在就关掉
+for (const name of ["AXSettings", "UIAccessibility", "AXSpringBoardServer"]) {
   try {
-    log("GlobalRefresh: pipSupported=" + PiPController.isPictureInPictureSupported());
-  } catch (e) { log("GlobalRefresh: supported check failed " + e); }
-
-  const windows = views("UIWindow");
-  const win = windows.length ? windows[0] : null;
-  if (!win) { log("GlobalRefresh: no window"); return; }
-
-  sourceView = step("sourceView", () => {
-    const v = cls("UIView").alloc().initWithFrame_([0, 0, 10, 10]);
-    v.setAlpha_(0.01);
-    v.setUserInteractionEnabled_(false);
-    win.addSubview_(v);
-    return v;
-  });
-  if (!sourceView) return;
-
-  contentController = step("contentVC", () => {
-    const vc = VideoCallVC.alloc().init();
-    vc.setPreferredContentSize_([300, 0.1]);
-    try {
-      vc.view().setBackgroundColor_(cls("UIColor").clearColor());
-      vc.view().setOpaque_(false);
-    } catch (e) {}
-    return vc;
-  });
-  if (!contentController) return;
-
-  const source = step("contentSource", () => {
-    if (ContentSource) {
-      return ContentSource.alloc()
-        .initWithActiveVideoCallSourceView_contentViewController_(sourceView, contentController);
+    if (cls(name)) {
+      hook(name, "accessibilityFrameRateLimitEnabled", (self, orig) => {
+        return on ? false : orig();
+      });
+      log("GlobalRefresh: hooked " + name + " accessibilityFrameRateLimitEnabled");
     }
-    return null;
-  });
-  if (!source) return;
-
-  pipController = step("pipController", () =>
-    PiPController.alloc().initWithContentSource_(source));
-  if (!pipController) return;
-
-  step("startPiP", () => { pipController.startPictureInPicture(); return null; });
-  after(2, () => {
-    try {
-      log("GlobalRefresh: active=" + pipController.isPictureInPictureActive() +
-          " possible=" + pipController.isPictureInPicturePossible());
-    } catch (e) { log("GlobalRefresh: status failed " + e); }
-  });
+  } catch (e) {}
 }
 
-function stop() {
-  if (pipController) {
-    step("stopPiP", () => { pipController.stopPictureInPicture(); return null; });
-  }
-  pipController = null;
-  contentController = null;
-  if (sourceView) {
-    try { sourceView.removeFromSuperview(); } catch (e) {}
-    sourceView = null;
-  }
+// 记录当前屏幕信息，方便判断设备能力
+try {
+  const screen = cls("UIScreen").mainScreen();
+  log("GlobalRefresh: maximumFramesPerSecond=" + screen.maximumFramesPerSecond());
+} catch (e) {
+  log("GlobalRefresh: screen check failed " + e);
 }
 
-start();
-onSwitch(state => { on = state; if (on) start(); else stop(); });
+onSwitch(state => { on = state; log("GlobalRefresh: on=" + on); });

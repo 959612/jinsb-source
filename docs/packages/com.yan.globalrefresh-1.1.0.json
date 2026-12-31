@@ -1,0 +1,11 @@
+{
+  "id": "com.yan.globalrefresh",
+  "name": "GlobalRefresh",
+  "version": "1.1.0",
+  "author": "Yan",
+  "description": "参照 Hello 120Hz（cn.zqbb.fix120hz）与 GlobalRefresh-PiP：强制 SpringBoard 的 CADisplayLink 刷新率范围为最高 120Hz，尝试解锁 80Hz 限制。无设置，启用就生效。效果取决于设备与前台 App，60Hz 屏幕无效。",
+  "section": "Display",
+  "icon": "icons/com.yan.globalrefresh.png",
+  "script": "// GlobalRefresh - 全局高刷（适配 iOS 27.0.1）\n// 参照 Hello 120Hz (cn.zqbb.fix120hz) 的做法：它注入 SpringBoard /\n// backboardd 等进程，hook CADisplayLink 的 setPreferredFrameRateRange:\n// 把刷新率范围拉到 120，并处理 accessibilityFrameRateLimitEnabled。\n// jinsb 只能注入 SpringBoard，所以这里做 SpringBoard 这一半：\n// 1) hook setPreferredFrameRateRange:，max/preferred 强制 120\n// 2) hook UIScreen maximumFramesPerSecond 返回 120\n// 3) 关闭无障碍帧率限制（若相关类存在）\n// 无设置：启用就生效，关闭后 hook 自动透传恢复。\n\nlet on = true;\nlet logged = false;\n\nhook(\"CADisplayLink\", \"setPreferredFrameRateRange:\", (self, orig, range) => {\n  if (!on) return orig(range);\n  if (!logged) {\n    logged = true;\n    log(\"GlobalRefresh: displayLink range=\" + JSON.stringify(range) + \" -> [10,120,120]\");\n  }\n  return orig([10, 120, 120]);\n});\n\nhook(\"UIScreen\", \"maximumFramesPerSecond\", (self, orig) => {\n  return on ? 120 : orig();\n});\n\n// 无障碍帧率限制：相关类存在就关掉\nfor (const name of [\"AXSettings\", \"UIAccessibility\", \"AXSpringBoardServer\"]) {\n  try {\n    if (cls(name)) {\n      hook(name, \"accessibilityFrameRateLimitEnabled\", (self, orig) => {\n        return on ? false : orig();\n      });\n      log(\"GlobalRefresh: hooked \" + name + \" accessibilityFrameRateLimitEnabled\");\n    }\n  } catch (e) {}\n}\n\n// 记录当前屏幕信息，方便判断设备能力\ntry {\n  const screen = cls(\"UIScreen\").mainScreen();\n  log(\"GlobalRefresh: maximumFramesPerSecond=\" + screen.maximumFramesPerSecond());\n} catch (e) {\n  log(\"GlobalRefresh: screen check failed \" + e);\n}\n\nonSwitch(state => { on = state; log(\"GlobalRefresh: on=\" + on); });\n",
+  "prefs": []
+}

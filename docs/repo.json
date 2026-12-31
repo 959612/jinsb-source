@@ -6,13 +6,13 @@
     {
       "id": "com.yan.globalrefresh",
       "name": "GlobalRefresh",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Yan",
-      "description": "实验性：参照 GlobalRefresh-PiP，在 SpringBoard 里启动一个 0.1pt 隐藏的画中画悬浮窗，尝试解锁全局 120Hz。无设置，启用就启动，关闭停止。效果取决于系统与前台 App，60Hz 屏幕无效。",
+      "description": "参照 Hello 120Hz（cn.zqbb.fix120hz）与 GlobalRefresh-PiP：强制 SpringBoard 的 CADisplayLink 刷新率范围为最高 120Hz，尝试解锁 80Hz 限制。无设置，启用就生效。效果取决于设备与前台 App，60Hz 屏幕无效。",
       "section": "Display",
       "icon": "icons/com.yan.globalrefresh.png",
-      "file": "packages/com.yan.globalrefresh-1.0.0.json",
-      "sha256": "378e07f9645a848988bfddaf55e266f1591e4fd6637ad271e0d0e2b9ec745aac"
+      "file": "packages/com.yan.globalrefresh-1.1.0.json",
+      "sha256": "f1c8e8bc1503d01a5b0ba03f74d0586fa362ad3aac5fcc96450ec011c69cd286"
     },
     {
       "id": "com.yan.hidedock",
