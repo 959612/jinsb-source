@@ -17,9 +17,9 @@ function isWidget(iconView) {
   return false;
 }
 
-function setLabels(iconView, hidden) {
+function setLabels(iconView, hidden, top) {
   // 直接通过 labelView 访问器藏名称
-  for (const sel of ["labelView", "_labelView", "labelAccessoryView"]) {
+  for (const sel of top ? ["labelView", "_labelView", "labelAccessoryView"] : []) {
     try {
       const lv = iconView.call(sel);
       if (lv) { lv.setHidden_(hidden); lv.setAlpha_(hidden ? 0 : 1); }
@@ -33,7 +33,7 @@ function setLabels(iconView, hidden) {
         sub.setAlpha_(hidden ? 0 : 1);
       } catch (e) {}
     }
-    setLabels(sub, hidden);
+    setLabels(sub, hidden, false);
   }
 }
 
@@ -43,7 +43,7 @@ function apply() {
     total++;
     if (!isWidget(iconView)) continue;
     widgets++;
-    setLabels(iconView, on);
+    setLabels(iconView, on, true);
   }
   if (!logged) {
     logged = true;
