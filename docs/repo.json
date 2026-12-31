@@ -6,13 +6,13 @@
     {
       "id": "com.yan.hidedock",
       "name": "HideDock",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "Yan",
-      "description": "隐藏 Dock 背景（iOS 27.0.1 适配）：只去掉 Dock 的背景，图标保留。可在设置里调节背景不透明度。",
+      "description": "隐藏程序坞图标后方的底板，让图标直接显示在墙纸上。图标及其布局保持不变。关闭此插件即可恢复底板，注销同样会恢复。",
       "section": "Dock",
       "icon": "icons/com.yan.hidedock.png",
-      "file": "packages/com.yan.hidedock-1.0.1.json",
-      "sha256": "3935064e0a818c413c9107808a3ed61b6ab28088d3fcb681e8f1a6f3513ae853"
+      "file": "packages/com.yan.hidedock-1.0.2.json",
+      "sha256": "82c3196191efe0951cf39144d368947bd7ccce655d6dedfe43398e4cabe6eec4"
     },
     {
       "id": "com.yan.hello",
