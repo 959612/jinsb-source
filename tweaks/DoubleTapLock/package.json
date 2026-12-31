@@ -1,0 +1,22 @@
+{
+  "id": "com.yan.doubletaplock",
+  "name": "DoubleTapLock",
+  "version": "1.0.0",
+  "author": "Yan",
+  "section": "Gestures",
+  "description": "双击锁屏：主屏幕空白处双击锁屏，锁屏界面空白处双击息屏。双击图标、Dock、小组件、通知、按钮和密码键盘不会触发。适配 iOS 27.0.1。",
+  "prefs": [
+    {
+      "key": "home",
+      "title": "主屏幕双击锁屏",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "lock",
+      "title": "锁屏界面双击息屏",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}
