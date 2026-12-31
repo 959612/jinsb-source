@@ -1,0 +1,1 @@
+{"author":"Yan","description":"轻量状态栏胶囊：显示电量百分比与网络类型（LTE 显示为 4G）。低频刷新、不跟随灵动岛、无动画，适配双卡。无设置，启用就生效，关闭即恢复。不要与 DuoBar Capsule/Ring 同时开启。","id":"com.yan.capsulelite","name":"CapsuleLite","section":"Status Bar","version":"1.0.0"}
