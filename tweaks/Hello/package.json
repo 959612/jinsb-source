@@ -1,0 +1,1 @@
+{"author":"Yan","description":"示例插件：加载后在主屏幕显示一条提示。发布自己的插件时可以删掉它，或照着它改。","id":"com.yan.hello","name":"Hello","prefs":[{"default":true,"key":"enabled","label":"Enabled","type":"switch"},{"default":"Hello from Yan's source!","key":"message","label":"Message","type":"text"}],"section":"Examples","version":"1.0.0"}

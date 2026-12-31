@@ -1,0 +1,24 @@
+{
+  "id": "com.yan.hello",
+  "name": "Hello",
+  "version": "1.0.0",
+  "author": "Yan",
+  "description": "示例插件：加载后在主屏幕显示一条提示。发布自己的插件时可以删掉它，或照着它改。",
+  "section": "Examples",
+  "icon": "icons/com.yan.hello.png",
+  "script": "// Hello — jinsb 示例插件\n// jinsb 全局对象在 SpringBoard 内可用；用 jinsb.pref(key) 读取 package.json 里定义的偏好。\n\njinsb.onLoad(function () {\n  if (!jinsb.pref(\"enabled\")) {\n    return;\n  }\n  jinsb.toast(jinsb.pref(\"message\") || \"Hello from Yan's source!\");\n});\n",
+  "prefs": [
+    {
+      "default": true,
+      "key": "enabled",
+      "label": "Enabled",
+      "type": "switch"
+    },
+    {
+      "default": "Hello from Yan's source!",
+      "key": "message",
+      "label": "Message",
+      "type": "text"
+    }
+  ]
+}
