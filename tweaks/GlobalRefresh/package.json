@@ -1,0 +1,8 @@
+{
+  "id": "com.yan.globalrefresh",
+  "name": "GlobalRefresh",
+  "version": "1.0.0",
+  "author": "Yan",
+  "description": "实验性：参照 GlobalRefresh-PiP，在 SpringBoard 里启动一个 0.1pt 隐藏的画中画悬浮窗，尝试解锁全局 120Hz。无设置，启用就启动，关闭停止。效果取决于系统与前台 App，60Hz 屏幕无效。",
+  "section": "Display"
+}
