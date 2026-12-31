@@ -57,6 +57,17 @@
       "icon": "icons/com.yan.hidewidgetlabels.png",
       "file": "packages/com.yan.hidewidgetlabels-1.0.2.json",
       "sha256": "65bdc5c2c3fd2d9a0003080151d2c5382f6c7b1cd259ab5bdb0498c42183009b"
+    },
+    {
+      "id": "com.yan.quietstatus",
+      "name": "QuietStatus",
+      "version": "1.0.0",
+      "author": "Yan",
+      "description": "关闭状态栏返回上个 App 的胶囊，并关闭 20%/10% 低电量提醒弹窗。无设置，启用就生效，关闭即恢复。",
+      "section": "Status Bar",
+      "icon": "icons/com.yan.quietstatus.png",
+      "file": "packages/com.yan.quietstatus-1.0.0.json",
+      "sha256": "7695dec3cdbe852c39b405fac0386e70920d74e75550c28adcef85167a055938"
     }
   ]
 }
