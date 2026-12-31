@@ -43,6 +43,7 @@ function hideBackplate(dock) {
   const icons = dock.dockListView();
   if (!glass || !icons) return;
   if (String(glass.class()) === "UIView") return;   // 已经换成普通视图了
+  if (glass.isHidden() && sameObject(icons.superview(), dock)) return;  // 备用方案已生效
   log("HideDock: glass=" + glass.class() + " icons=" + icons.class());
   const plain = cls("UIView").new();
   dock.addSubview_(plain);
@@ -55,8 +56,11 @@ function hideBackplate(dock) {
     // 把图标直接移到程序坞上（保持原来的位置），再把玻璃视图藏起来。
     plain.removeFromSuperview();
     const gf = glass.frame(), inf = icons.frame();
+    const wasInGlass = sameObject(icons.superview(), glass);
     dock.addSubview_(icons);
-    try { icons.setFrame_([inf[0] + gf[0], inf[1] + gf[1], inf[2], inf[3]]); } catch (e) {}
+    if (wasInGlass) {
+      try { icons.setFrame_([inf[0] + gf[0], inf[1] + gf[1], inf[2], inf[3]]); } catch (e) {}
+    }
     glass.setHidden_(true);
     try { glass.setAlpha_(0); } catch (e) {}
     log("HideDock: fallback, icons on dock, glass hidden=" + glass.isHidden());
