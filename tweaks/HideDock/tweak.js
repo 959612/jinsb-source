@@ -43,12 +43,23 @@ function hideBackplate(dock) {
   const icons = dock.dockListView();
   if (!glass || !icons) return;
   if (String(glass.class()) === "UIView") return;   // 已经换成普通视图了
+  log("HideDock: glass=" + glass.class() + " icons=" + icons.class());
   const plain = cls("UIView").new();
   dock.addSubview_(plain);
-  try { dock.setValue_forKey_(plain, "_glassView"); } catch (e) {}
+  for (const key of ["_glassView", "glassView"]) {
+    try { dock.setValue_forKey_(plain, key); } catch (e) { log("HideDock: set " + key + " failed"); }
+    if (sameObject(dock.backgroundView(), plain)) break;
+  }
   if (!sameObject(dock.backgroundView(), plain)) {
+    // 换不了 _glassView（1.0.2 在真机上就是这一步没生效，底板还在）：
+    // 把图标直接移到程序坞上（保持原来的位置），再把玻璃视图藏起来。
     plain.removeFromSuperview();
-    log("HideDock: could not swap the glass view");
+    const gf = glass.frame(), inf = icons.frame();
+    dock.addSubview_(icons);
+    try { icons.setFrame_([inf[0] + gf[0], inf[1] + gf[1], inf[2], inf[3]]); } catch (e) {}
+    glass.setHidden_(true);
+    try { glass.setAlpha_(0); } catch (e) {}
+    log("HideDock: fallback, icons on dock, glass hidden=" + glass.isHidden());
     return;
   }
   plain.addSubview_(icons);
@@ -63,9 +74,14 @@ function hideBackplate(dock) {
   dock.layoutIfNeeded();
   try { dock._updateCornerRadii(); } catch (e) {}
   try { dock._updateBackgroundUserInterfaceStyle(); } catch (e) {}
+  log("HideDock: glass view replaced");
 }
 
 function showBackplate(dock) {
+  try {
+    const glass = dock.backgroundView();
+    if (glass) { glass.setHidden_(false); glass.setAlpha_(1); }
+  } catch (e) {}
   try { dock._applyGlass(); } catch (e) {}
   try { dock._updateCornerRadii(); } catch (e) {}
   try { dock._updateBackgroundUserInterfaceStyle(); } catch (e) {}
