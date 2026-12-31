@@ -8,7 +8,19 @@
 let on = true;
 let logged = false;
 
+function isControlCenter(iconView) {
+  // 控制中心模块也是 SBWidgetIcon（fakeWidget），必须排除，
+  // 否则会把控制中心图标的名称一起藏掉。
+  if (String(iconView.class()).indexOf("ControlCenter") >= 0) return true;
+  try {
+    const loc = iconView.location();
+    if (loc && String(loc).indexOf("controlCenter") >= 0) return true;
+  } catch (e) {}
+  return false;
+}
+
 function isWidget(iconView) {
+  if (isControlCenter(iconView)) return false;
   if (String(iconView.class()).indexOf("Widget") >= 0) return true;
   try {
     const icon = iconView.icon();
@@ -41,6 +53,7 @@ function apply() {
   let widgets = 0, total = 0;
   for (const iconView of views("SBIconView")) {
     total++;
+    if (isControlCenter(iconView)) { setLabels(iconView, false, true); continue; }
     if (!isWidget(iconView)) continue;
     widgets++;
     setLabels(iconView, on, true);
