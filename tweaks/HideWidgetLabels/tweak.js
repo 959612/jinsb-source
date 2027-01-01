@@ -1,72 +1,70 @@
-// HideWidgetLabels - 去掉小组件底部的名称（适配 iOS 27.0.1）
-// 无设置：启用就生效，关闭恢复。App 图标名称不受影响。
-//
-// 做法：遍历主屏幕所有 SBIconView，只处理小组件图标
-//（视图类名或其 icon 类名含 Widget），把其中的名称标签子视图藏起来。
-// 每 3 秒重新应用一次，新添加/翻页出现的小组件也会处理。
+// HideWidgetLabels - 只去掉主屏幕小组件底部的名称（适配 iOS 27.0.1）
+// 无设置：启用就生效，关闭恢复。
+// 严格限定：只处理小组件图标本身的名称标签；
+// 控制中心模块（也是 SBWidgetIcon fakeWidget）和普通 App 图标一律不碰，
+// 控制中心的名称还会被主动恢复。
 
 let on = true;
 let logged = false;
 
+function className(obj) {
+  try { return String(obj.class()); } catch (e) { return ""; }
+}
+
 function isControlCenter(iconView) {
-  // 控制中心模块也是 SBWidgetIcon（fakeWidget），必须排除，
-  // 否则会把控制中心图标的名称一起藏掉。
-  if (String(iconView.class()).indexOf("ControlCenter") >= 0) return true;
+  if (className(iconView).indexOf("ControlCenter") >= 0) return true;
+  try {
+    const icon = iconView.icon();
+    if (icon && className(icon).indexOf("ControlCenter") >= 0) return true;
+  } catch (e) {}
   try {
     const loc = iconView.location();
-    if (loc && String(loc).indexOf("controlCenter") >= 0) return true;
+    if (loc && String(loc).toLowerCase().indexOf("controlcenter") >= 0) return true;
   } catch (e) {}
   return false;
 }
 
 function isWidget(iconView) {
   if (isControlCenter(iconView)) return false;
-  if (String(iconView.class()).indexOf("Widget") >= 0) return true;
+  if (className(iconView).indexOf("Widget") >= 0) return true;
   try {
     const icon = iconView.icon();
-    if (icon && String(icon.class()).indexOf("Widget") >= 0) return true;
+    if (icon && className(icon).indexOf("Widget") >= 0) return true;
   } catch (e) {}
   return false;
 }
 
-function setLabels(iconView, hidden, top) {
-  // 直接通过 labelView 访问器藏名称
-  for (const sel of top ? ["labelView", "_labelView", "labelAccessoryView"] : []) {
+function setOwnLabel(iconView, hidden) {
+  // 只藏图标自己的名称标签：labelView 访问器 + 直接子视图里的标签，
+  // 不递归进小组件内容，避免误伤小组件内部的文字。
+  for (const sel of ["labelView", "_labelView"]) {
     try {
       const lv = iconView.call(sel);
       if (lv) { lv.setHidden_(hidden); lv.setAlpha_(hidden ? 0 : 1); }
     } catch (e) {}
   }
-  for (const sub of iconView.subviews()) {
-    const name = String(sub.class());
-    if (name.indexOf("Label") >= 0) {
-      try {
-        if (sub.isHidden() !== hidden) sub.setHidden_(hidden);
-        sub.setAlpha_(hidden ? 0 : 1);
-      } catch (e) {}
+  try {
+    for (const sub of iconView.subviews()) {
+      if (className(sub).indexOf("Label") >= 0) {
+        try { sub.setHidden_(hidden); sub.setAlpha_(hidden ? 0 : 1); } catch (e) {}
+      }
     }
-    setLabels(sub, hidden, false);
-  }
+  } catch (e) {}
 }
 
 function apply() {
-  let widgets = 0, total = 0;
+  let widgets = 0, cc = 0, total = 0;
   for (const iconView of views("SBIconView")) {
     total++;
-    if (isControlCenter(iconView)) { setLabels(iconView, false, true); continue; }
+    if (isControlCenter(iconView)) { cc++; setOwnLabel(iconView, false); continue; }
     if (!isWidget(iconView)) continue;
     widgets++;
-    setLabels(iconView, on, true);
+    setOwnLabel(iconView, on);
   }
   if (!logged) {
     logged = true;
-    log("HideWidgetLabels: icons=" + total + " widgets=" + widgets + " on=" + on);
-    for (const iconView of views("SBIconView")) {
-      if (!isWidget(iconView)) continue;
-      log("HideWidgetLabels: widget " + iconView.class() +
-          " subs=" + iconView.subviews().map(s => String(s.class())).join(","));
-      break;
-    }
+    log("HideWidgetLabels: icons=" + total + " widgets=" + widgets +
+        " controlCenter=" + cc + " on=" + on);
   }
 }
 
