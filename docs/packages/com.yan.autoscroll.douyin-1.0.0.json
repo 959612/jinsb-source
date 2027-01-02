@@ -1,0 +1,12 @@
+{
+  "id": "com.yan.autoscroll.douyin",
+  "name": "AutoScroll 抖音",
+  "version": "1.0.0",
+  "author": "Yan",
+  "description": "抖音自动滑动：手指上滑一下，页面按滑动速度一直滚下去，触摸屏幕停下。在 jinsb 的 Apps 页注入抖音后生效，关掉抖音需重新注入。",
+  "section": "Apps",
+  "app": "com.ss.iphone.ugc.Aweme",
+  "icon": "icons/com.yan.autoscroll.douyin.png",
+  "script": "// AutoScroll - 手指滑一下，页面一直滚，触摸屏幕停下\nlet on=true;\nfunction apply(){\n  if(!on) return;\n  for(const v of views(\"UIScrollView\")){\n    try{ if(v.isScrollEnabled()) v.setDecelerationRate_(0.9999); }catch(e){}\n  }\n}\nhook(\"UIScrollView\",\"setDecelerationRate:\",(self,orig,rate)=>{ orig(on?0.9999:rate); });\napply();\nevery(2,apply);\nonSwitch(s=>{on=s; if(!s){for(const v of views(\"UIScrollView\")){try{v.setDecelerationRate_(0.998);}catch(e){}}} else apply();});\nlog(\"AutoScroll ready\");\n",
+  "prefs": []
+}

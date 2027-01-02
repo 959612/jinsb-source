@@ -1,0 +1,10 @@
+{
+  "id": "com.yan.autoscroll.wechat",
+  "name": "AutoScroll 微信",
+  "version": "1.0.0",
+  "author": "Yan",
+  "section": "Apps",
+  "app": "com.tencent.xin",
+  "description": "微信自动滑动：手指上滑一下，页面按滑动速度一直滚下去，触摸屏幕停下。在 jinsb 的 Apps 页注入微信后生效，关掉微信需重新注入。",
+  "prefs": []
+}

@@ -36,7 +36,7 @@ ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*[A-Za-z0-9]$")
 VERSION_RE = re.compile(r"^\d+(\.\d+)*$")
 PREF_TYPES = {"switch", "text", "slider", "choice", "note"}
 ONLY_VALUES = {"duo", "bar"}
-META_FIELDS = ("id", "name", "version", "author", "description", "section", "only")
+META_FIELDS = ("id", "name", "version", "author", "description", "section", "only", "app")
 
 
 class SourceError(Exception):

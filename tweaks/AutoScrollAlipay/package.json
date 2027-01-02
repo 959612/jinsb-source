@@ -1,0 +1,10 @@
+{
+  "id": "com.yan.autoscroll.alipay",
+  "name": "AutoScroll 支付宝",
+  "version": "1.0.0",
+  "author": "Yan",
+  "section": "Apps",
+  "app": "com.alipay.iphoneclient",
+  "description": "支付宝自动滑动：手指上滑一下，页面按滑动速度一直滚下去，触摸屏幕停下。在 jinsb 的 Apps 页注入支付宝后生效，关掉支付宝需重新注入。",
+  "prefs": []
+}
