@@ -1,13 +1,10 @@
-// AutoScroll - 手指滑一下，页面一直滚，触摸屏幕停下
+// AutoScroll v1.0.1 - 手指滑一下一直滚，触摸停下
 let on=true;
-function apply(){
-  if(!on) return;
-  for(const v of views("UIScrollView")){
-    try{ if(v.isScrollEnabled()) v.setDecelerationRate_(0.9999); }catch(e){}
-  }
-}
+function fix(v){ try{ if(on && v.isScrollEnabled() && v.decelerationRate()<0.999) v.setDecelerationRate_(0.9999); }catch(e){} }
 hook("UIScrollView","setDecelerationRate:",(self,orig,rate)=>{ orig(on?0.9999:rate); });
-apply();
-every(2,apply);
-onSwitch(s=>{on=s; if(!s){for(const v of views("UIScrollView")){try{v.setDecelerationRate_(0.998);}catch(e){}}} else apply();});
-log("AutoScroll ready");
+hook("UIScrollView","didMoveToWindow",(self,orig)=>{ orig(); fix(self); });
+hook("UIScrollView","layoutSubviews",(self,orig)=>{ orig(); fix(self); });
+for(const c of ["UIScrollView","UITableView","UICollectionView","UITextView","WKScrollView"]) for(const v of views(c)) fix(v);
+every(1,()=>{ for(const c of ["UITableView","UICollectionView"]) for(const v of views(c)) fix(v); });
+onSwitch(s=>{on=s;});
+log("AutoScroll 1.0.1 ready");

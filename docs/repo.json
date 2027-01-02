@@ -6,38 +6,38 @@
     {
       "id": "com.yan.autoscroll.wechat",
       "name": "AutoScroll 微信",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Yan",
       "description": "微信自动滑动：手指上滑一下，页面按滑动速度一直滚下去，触摸屏幕停下。在 jinsb 的 Apps 页注入微信后生效，关掉微信需重新注入。",
       "section": "Apps",
       "app": "com.tencent.xin",
       "icon": "icons/com.yan.autoscroll.wechat.png",
-      "file": "packages/com.yan.autoscroll.wechat-1.0.0.json",
-      "sha256": "7567ff392375c531edcec8e6a81686573f58b3a1518a1830ad73f3a6adeb7111"
+      "file": "packages/com.yan.autoscroll.wechat-1.0.1.json",
+      "sha256": "84989fc651e7d79fc913e77ad516b9032f02d7b8c805ac0f38e214bb350fdeb7"
     },
     {
       "id": "com.yan.autoscroll.douyin",
       "name": "AutoScroll 抖音",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Yan",
       "description": "抖音自动滑动：手指上滑一下，页面按滑动速度一直滚下去，触摸屏幕停下。在 jinsb 的 Apps 页注入抖音后生效，关掉抖音需重新注入。",
       "section": "Apps",
       "app": "com.ss.iphone.ugc.Aweme",
       "icon": "icons/com.yan.autoscroll.douyin.png",
-      "file": "packages/com.yan.autoscroll.douyin-1.0.0.json",
-      "sha256": "cbdf2df97dd36d4589b96d65c8b324139bca9dd8289865e6eb19c307beead08c"
+      "file": "packages/com.yan.autoscroll.douyin-1.0.1.json",
+      "sha256": "cc32125a33f3bf3362905ba44b4cbccc5edcf0766003adea2a751a07446b758e"
     },
     {
       "id": "com.yan.autoscroll.alipay",
       "name": "AutoScroll 支付宝",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Yan",
       "description": "支付宝自动滑动：手指上滑一下，页面按滑动速度一直滚下去，触摸屏幕停下。在 jinsb 的 Apps 页注入支付宝后生效，关掉支付宝需重新注入。",
       "section": "Apps",
       "app": "com.alipay.iphoneclient",
       "icon": "icons/com.yan.autoscroll.alipay.png",
-      "file": "packages/com.yan.autoscroll.alipay-1.0.0.json",
-      "sha256": "5cf26eacb5b2c85bc7a2b3f3283cb3492803834a9d63da7224d60da7e71878af"
+      "file": "packages/com.yan.autoscroll.alipay-1.0.1.json",
+      "sha256": "21e27445304ca8dbeab0e03a81e587267de6065284199347eca4311789cf9a58"
     },
     {
       "id": "com.yan.hidedock",
